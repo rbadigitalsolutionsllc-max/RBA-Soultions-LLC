@@ -63,27 +63,39 @@
   footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--muted)}
   footer .tag{color:var(--secondary);font-weight:600;margin-top:4px}
   @media(max-width:560px){.btn.ghost{margin-left:0;margin-top:12px}.hero{padding:48px 0 40px}}
+
+  .tabs{display:flex;width:100%;gap:8px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:1 0 auto;background:var(--surface);color:var(--muted);border:1px solid var(--line);
+       border-radius:999px;padding:9px 16px;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit}
+  .tab:hover{color:var(--text)}
+  .tab.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .page{display:none}
+  .page.active{display:block}
+  nav{display:none}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top">
+    <a class="brand" href="#home">
       <img src="RBASolutionsApp/app/src/main/res/drawable/logo.png" alt="RBA Solutions LLC logo">
       RBA Solutions LLC
     </a>
-    <nav>
-      <a href="#services">Services</a>
-      <a href="#build">What We Build</a>
-      <a href="#process">Process</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-page="home">Home</button>
+      <button class="tab" data-page="services">Services</button>
+      <button class="tab" data-page="build">Build</button>
+      <button class="tab" data-page="process">Process</button>
+      <button class="tab" data-page="about">About</button>
+      <button class="tab" data-page="contact">Contact</button>
+    </div>
   </div>
 </header>
 
 <main id="top">
+  <div class="page active" id="page-home">
   <div class="hero">
     <div class="wrap">
       <img class="logo" src="RBASolutionsApp/app/src/main/res/drawable/logo.png" alt="RBA Solutions LLC logo">
@@ -119,7 +131,19 @@
     </div>
   </section>
 
-  <section id="services">
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <h2>Have an app idea?</h2>
+        <p>Tell us about it. We'll get back to you within 1 business day.</p>
+        <a class="btn" href="#contact">Get a Free Consultation</a>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="page" id="page-services">
+  <section>
     <div class="wrap">
       <h2>App Development Services</h2>
       <p class="sub">Everything your app needs, from first idea to launch day and beyond.</p>
@@ -187,8 +211,10 @@
       </div>
     </div>
   </section>
+  </div>
 
-  <section id="build">
+  <div class="page" id="page-build">
+  <section>
     <div class="wrap">
       <h2>What We Can Build for You</h2>
       <p class="sub">If your business runs on phone calls, paper, or spreadsheets, there's probably an app for that.</p>
@@ -220,8 +246,10 @@
       </div>
     </div>
   </section>
+  </div>
 
-  <section id="process">
+  <div class="page" id="page-process">
+  <section>
     <div class="wrap">
       <h2>How It Works</h2>
       <p class="sub">A simple process, with clear communication at every step.</p>
@@ -249,8 +277,10 @@
       </div>
     </div>
   </section>
+  </div>
 
-  <section id="about">
+  <div class="page" id="page-about">
+  <section>
     <div class="wrap">
       <h2>About RBA Solutions LLC</h2>
       <p class="sub">RBA Solutions LLC is an app development company dedicated to helping businesses of all sizes turn their ideas into working apps. We combine technical expertise with a practical, results-driven approach — whether you need your first app, a modern replacement for an old system, or new features for the app you already have.</p>
@@ -274,18 +304,11 @@
       </div>
     </div>
   </section>
+  </div>
 
+
+  <div class="page" id="page-contact">
   <section>
-    <div class="wrap">
-      <div class="cta">
-        <h2>Have an app idea?</h2>
-        <p>Tell us about it. We'll get back to you within 1 business day.</p>
-        <a class="btn" href="#contact">Get a Free Consultation</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
     <div class="wrap">
       <h2>Contact Us</h2>
       <p class="contact-line">Email us at <a href="mailto:rbadigitalsolutionsllc@gmail.com">rbadigitalsolutionsllc@gmail.com</a>, or send a message below.</p>
@@ -314,6 +337,7 @@
       </form>
     </div>
   </section>
+  </div>
 </main>
 
 <footer>
@@ -323,6 +347,26 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var pages = ['home', 'services', 'build', 'process', 'about', 'contact'];
+  function show(id) {
+    if (pages.indexOf(id) === -1) id = 'home';
+    pages.forEach(function (p) {
+      document.getElementById('page-' + p).classList.toggle('active', p === id);
+    });
+    document.querySelectorAll('.tab').forEach(function (tab) {
+      tab.classList.toggle('active', tab.dataset.page === id);
+    });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.tab').forEach(function (tab) {
+    tab.addEventListener('click', function () { location.hash = tab.dataset.page; });
+  });
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1) || 'home');
+})();
+</script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
