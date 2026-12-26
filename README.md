@@ -1,6 +1,6 @@
 # RBA Solutions LLC
 
-**We Build Apps. Real Results.**
+**We Build Apps That Provide Real Solutions.**
 
 RBA Solutions LLC designs and develops custom Android, iOS, and web apps for businesses — built around how you actually work, and supported after launch.
 

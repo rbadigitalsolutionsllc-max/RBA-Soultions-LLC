@@ -60,7 +60,7 @@ fun HomeScreen(navController: NavController) {
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    text = "We Build Apps.\nReal Results.",
+                    text = "We Build Apps That\nProvide Real Solutions.",
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.onBackground,
                     textAlign = TextAlign.Center,
