@@ -42,5 +42,39 @@
       "form_factor": "narrow",
       "label": "RBA Solutions problem solvers"
     }
+  ],
+  "orientation": "portrait",
+  "prefer_related_applications": false,
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "shortcuts": [
+    {
+      "name": "Services",
+      "short_name": "Services",
+      "description": "See what RBA Solutions can build for your business",
+      "url": "./#services",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Start a Project",
+      "short_name": "Contact",
+      "description": "Send RBA Solutions a project request",
+      "url": "./#contact",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
