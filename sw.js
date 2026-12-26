@@ -1,6 +1,6 @@
 // RBA Solutions LLC service worker — makes the site installable as a PWA
 // and keeps it working offline after the first visit.
-const CACHE = 'rba-solutions-v4';
+const CACHE = 'rba-solutions-v5';
 const CORE = [
   './',
   './index.html',
