@@ -136,6 +136,27 @@
   .mascot img{width:min(460px,94vw);margin-bottom:14px}
   footer{padding:22px 0}
   @media(max-width:560px){.hero{padding:34px 0 28px}}
+
+  /* De-listify + more spice (2026-12-26) */
+  .card h3{display:flex;align-items:center;gap:10px;color:var(--text)}
+  .ic{display:inline-flex;align-items:center;justify-content:center;flex:none;
+    width:40px;height:40px;border-radius:12px;font-size:1.25rem;
+    background:linear-gradient(145deg,rgba(59,130,246,.35),rgba(56,189,248,.15));
+    border:1px solid rgba(56,189,248,.45);
+    box-shadow:0 4px 14px rgba(56,189,248,.30)}
+  .card ul{display:flex;flex-wrap:wrap;gap:7px}
+  .card li{padding:5px 12px;border-radius:999px;font-size:.88rem;font-weight:600;
+    background:rgba(59,130,246,.14);border:1px solid rgba(96,165,250,.45);color:#DBEAFE}
+  .card li::before{content:none}
+  .grid .card:nth-child(3n+2){border-top-color:var(--accent)}
+  .grid .card:nth-child(3n){border-top-color:#818CF8}
+  .grid .card:nth-child(3n+2) li{background:rgba(56,189,248,.13);border-color:rgba(56,189,248,.45)}
+  .grid .card:nth-child(3n) li{background:rgba(129,140,248,.14);border-color:rgba(129,140,248,.5)}
+  .grid .card:nth-child(3n) .ic{background:linear-gradient(145deg,rgba(129,140,248,.4),rgba(56,189,248,.15));
+    border-color:rgba(129,140,248,.55);box-shadow:0 4px 14px rgba(129,140,248,.35)}
+  .card{background:
+    radial-gradient(220px 140px at 100% 0%,rgba(56,189,248,.13),transparent 70%),
+    linear-gradient(160deg,#24344D,var(--surface) 55%)}
 </style>
 </head>
 <body>
@@ -175,19 +196,19 @@
       <p class="sub">An app development partner, not just a coder for hire.</p>
       <div class="grid">
         <div class="card">
-          <h3>Custom-Built Apps</h3>
+          <h3><span class="ic">🛠️</span>Custom-Built Apps</h3>
           <p>No cookie-cutter templates. Your app is designed around your business, your customers, and your workflow.</p>
         </div>
         <div class="card">
-          <h3>Android, iOS &amp; Web</h3>
+          <h3><span class="ic">📱</span>Android, iOS &amp; Web</h3>
           <p>One build that reaches your customers on their phones and in the browser — wherever they already are.</p>
         </div>
         <div class="card">
-          <h3>Automation Built In</h3>
+          <h3><span class="ic">⚙️</span>Automation Built In</h3>
           <p>Reminders, notifications, reports, and integrations that cut the manual work out of your day.</p>
         </div>
         <div class="card">
-          <h3>Support After Launch</h3>
+          <h3><span class="ic">🤝</span>Support After Launch</h3>
           <p>Updates, fixes, and new features after your app goes live. We don't disappear at delivery.</p>
         </div>
       </div>
@@ -220,7 +241,7 @@
       <p class="sub">Everything your app needs, from first idea to launch day and beyond.</p>
       <div class="grid">
         <div class="card">
-          <h3>Custom App Development</h3>
+          <h3><span class="ic">📱</span>Custom App Development</h3>
           <p>Tailored mobile and web applications built for your unique business needs.</p>
           <ul>
             <li>Android &amp; iOS apps</li>
@@ -230,7 +251,7 @@
           </ul>
         </div>
         <div class="card">
-          <h3>Automation Built Into Your App</h3>
+          <h3><span class="ic">⚡</span>Automation Built Into Your App</h3>
           <p>Smart features that handle the repetitive work for you, 24/7.</p>
           <ul>
             <li>Notifications &amp; reminders</li>
@@ -240,7 +261,7 @@
           </ul>
         </div>
         <div class="card">
-          <h3>Cloud Backend &amp; APIs</h3>
+          <h3><span class="ic">☁️</span>Cloud Backend &amp; APIs</h3>
           <p>The engine behind your app — accounts, data, and connections that just work.</p>
           <ul>
             <li>User accounts &amp; logins</li>
@@ -250,7 +271,7 @@
           </ul>
         </div>
         <div class="card">
-          <h3>Dashboards &amp; Analytics</h3>
+          <h3><span class="ic">📊</span>Dashboards &amp; Analytics</h3>
           <p>See how your business is doing, right inside your app.</p>
           <ul>
             <li>Admin dashboards</li>
@@ -260,7 +281,7 @@
           </ul>
         </div>
         <div class="card">
-          <h3>App Launch, Support &amp; Updates</h3>
+          <h3><span class="ic">🚀</span>App Launch, Support &amp; Updates</h3>
           <p>We get your app published and keep it running smoothly.</p>
           <ul>
             <li>Play Store / App Store launch help</li>
@@ -270,7 +291,7 @@
           </ul>
         </div>
         <div class="card">
-          <h3>System Integration</h3>
+          <h3><span class="ic">🔗</span>System Integration</h3>
           <p>Connect your app to the tools you already use so data flows seamlessly.</p>
           <ul>
             <li>CRM, ERP &amp; business tools</li>
@@ -291,27 +312,27 @@
       <p class="sub">If your business runs on phone calls, paper, or spreadsheets, there's probably an app for that.</p>
       <div class="grid">
         <div class="card">
-          <h3>Customer &amp; Membership Apps</h3>
+          <h3><span class="ic">👥</span>Customer &amp; Membership Apps</h3>
           <p>Accounts, plans, payments, and requests — your customers manage everything from their phone.</p>
         </div>
         <div class="card">
-          <h3>Booking &amp; Scheduling Apps</h3>
+          <h3><span class="ic">📅</span>Booking &amp; Scheduling Apps</h3>
           <p>Appointments, calendars, reminders, and availability without the back-and-forth.</p>
         </div>
         <div class="card">
-          <h3>Store &amp; Ordering Apps</h3>
+          <h3><span class="ic">🛒</span>Store &amp; Ordering Apps</h3>
           <p>Products, carts, and orders for pickup or delivery, with an admin side to run it all.</p>
         </div>
         <div class="card">
-          <h3>Internal Business Tools</h3>
+          <h3><span class="ic">🧰</span>Internal Business Tools</h3>
           <p>Track jobs, inventory, services, and records — replacing the clipboard and the spreadsheet.</p>
         </div>
         <div class="card">
-          <h3>Admin Dashboards</h3>
+          <h3><span class="ic">🎛️</span>Admin Dashboards</h3>
           <p>One place to see customers, payments, requests, and what's due — at a glance.</p>
         </div>
         <div class="card">
-          <h3>Games &amp; Community Apps</h3>
+          <h3><span class="ic">🎮</span>Games &amp; Community Apps</h3>
           <p>Fun, social, and group apps people actually open — for families, teams, and communities.</p>
         </div>
       </div>
@@ -327,22 +348,22 @@
       <div class="grid">
         <div class="card">
           <div class="step-num">1</div>
-          <h3>Idea</h3>
+          <h3><span class="ic">💡</span>Idea</h3>
           <p>Tell us what you want your app to do. We'll talk through features, timeline, and cost — no pressure.</p>
         </div>
         <div class="card">
           <div class="step-num">2</div>
-          <h3>Design</h3>
+          <h3><span class="ic">🎨</span>Design</h3>
           <p>We design the screens and flow around your brand, so you can see your app before it's built.</p>
         </div>
         <div class="card">
           <div class="step-num">3</div>
-          <h3>Build</h3>
+          <h3><span class="ic">🔨</span>Build</h3>
           <p>We develop your app and check in as it takes shape, so there are no surprises at the end.</p>
         </div>
         <div class="card">
           <div class="step-num">4</div>
-          <h3>Launch &amp; Support</h3>
+          <h3><span class="ic">🚀</span>Launch &amp; Support</h3>
           <p>We help publish your app, then stick around for updates, fixes, and new features.</p>
         </div>
       </div>
@@ -357,19 +378,19 @@
       <p class="sub">RBA Solutions LLC is an app development company dedicated to helping businesses of all sizes turn their ideas into working apps. We combine technical expertise with a practical, results-driven approach — whether you need your first app, a modern replacement for an old system, or new features for the app you already have.</p>
       <div class="grid">
         <div class="card">
-          <h3>Quality First</h3>
+          <h3><span class="ic">⭐</span>Quality First</h3>
           <p>We ship reliable, maintainable apps — never just code that works today.</p>
         </div>
         <div class="card">
-          <h3>Partnership</h3>
+          <h3><span class="ic">🤝</span>Partnership</h3>
           <p>Your success is our success. We work as an extension of your team.</p>
         </div>
         <div class="card">
-          <h3>Innovation</h3>
+          <h3><span class="ic">💡</span>Innovation</h3>
           <p>We stay current with the latest tools and best practices so you don't have to.</p>
         </div>
         <div class="card">
-          <h3>Transparency</h3>
+          <h3><span class="ic">🔍</span>Transparency</h3>
           <p>Clear communication, honest timelines, and no surprises.</p>
         </div>
       </div>
