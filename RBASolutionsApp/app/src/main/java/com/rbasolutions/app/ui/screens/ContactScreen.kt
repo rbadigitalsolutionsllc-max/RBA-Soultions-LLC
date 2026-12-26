@@ -30,12 +30,12 @@ fun ContactScreen() {
 
     val services = listOf(
         "General Inquiry",
-        "RPA / Automation",
-        "Custom Software",
-        "Cloud Solutions",
-        "Business Intelligence",
-        "IT Consulting",
-        "System Integration"
+        "New Android / iOS app",
+        "Web app or customer portal",
+        "Updates to an existing app",
+        "Automation or integrations",
+        "Dashboard or admin tools",
+        "Not sure yet — need advice"
     )
 
     Column(
@@ -53,7 +53,7 @@ fun ContactScreen() {
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = "Tell us about your project. We'll get back to you within 1 business day.",
+            text = "Tell us about your app idea. We'll get back to you within 1 business day.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -67,13 +67,7 @@ fun ContactScreen() {
             ContactInfoCard(
                 icon = Icons.Default.Email,
                 label = "Email",
-                value = "info@rbasolutions.com",
-                modifier = Modifier.weight(1f)
-            )
-            ContactInfoCard(
-                icon = Icons.Default.Phone,
-                label = "Phone",
-                value = "+1 (305) 555-0199",
+                value = "rbadigitalsolutionsllc@gmail.com",
                 modifier = Modifier.weight(1f)
             )
         }

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RBA Solutions LLC — Custom App Development</title>
+<meta name="description" content="RBA Solutions LLC designs and develops custom Android, iOS, and web apps for businesses — with automation, cloud backend, dashboards, integrations, and support after launch.">
+<link rel="icon" href="RBASolutionsApp/app/src/main/res/drawable/logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F172A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RBA Solutions">
+<link rel="apple-touch-icon" href="RBASolutionsApp/app/src/main/res/drawable/logo.png">
+<style>
+  :root{
+    --bg:#0F172A; --surface:#1E293B; --surface2:#334155;
+    --primary:#3B82F6; --secondary:#60A5FA; --accent:#38BDF8;
+    --text:#F8FAFC; --muted:#94A3B8; --line:#334155;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+  a{color:var(--secondary);text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(15,23,42,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--text);font-weight:700;font-size:1.1rem}
+  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+  nav{display:flex;gap:22px;flex-wrap:wrap}
+  nav a{color:var(--muted);font-weight:600}
+  nav a:hover{color:var(--text)}
+  .hero{text-align:center;padding:72px 0 56px;background:radial-gradient(700px 340px at 50% -60px,rgba(59,130,246,.35),transparent 70%)}
+  .hero img.logo{width:150px;height:150px;border-radius:28px;object-fit:cover;box-shadow:0 18px 50px rgba(0,0,0,.5);margin-bottom:26px}
+  .hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin-bottom:14px}
+  .hero h1 span{color:var(--accent)}
+  .hero p{color:var(--muted);font-size:1.15rem;max-width:660px;margin:0 auto 30px}
+  .btn{display:inline-block;background:var(--primary);color:#fff;font-weight:700;padding:14px 30px;border-radius:999px;border:none;font-size:1rem;cursor:pointer}
+  .btn:hover{background:var(--secondary)}
+  .btn.ghost{background:transparent;border:2px solid var(--primary);color:var(--secondary);margin-left:10px}
+  section{padding:56px 0}
+  h2{font-size:clamp(1.6rem,4vw,2.2rem);text-align:center;margin-bottom:10px}
+  .sub{text-align:center;color:var(--muted);max-width:660px;margin:0 auto 38px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .card h3{margin-bottom:10px;font-size:1.15rem;color:var(--accent)}
+  .card p{color:var(--muted);margin-bottom:14px}
+  .card ul{list-style:none}
+  .card li{color:var(--text);padding:5px 0 5px 24px;position:relative;font-size:.95rem}
+  .card li::before{content:"✓";position:absolute;left:0;color:var(--primary);font-weight:700}
+  .step-num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;margin-bottom:14px}
+  .cta{background:linear-gradient(135deg,#1E3A8A,#0F172A);border:1px solid var(--line);border-radius:20px;text-align:center;padding:44px 24px}
+  .cta h2{margin-bottom:12px}
+  .cta p{color:#DBEAFE;margin-bottom:26px}
+  form{max-width:640px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
+  label{display:block;font-weight:600;margin:16px 0 6px}
+  label:first-child{margin-top:0}
+  input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--surface2);border-radius:10px;color:var(--text);padding:12px 14px;font-size:1rem;font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--primary);border-color:transparent}
+  form .btn{width:100%;margin-top:22px}
+  .contact-line{text-align:center;color:var(--muted);margin-bottom:26px}
+  footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--muted)}
+  footer .tag{color:var(--secondary);font-weight:600;margin-top:4px}
+  @media(max-width:560px){.btn.ghost{margin-left:0;margin-top:12px}.hero{padding:48px 0 40px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="RBASolutionsApp/app/src/main/res/drawable/logo.png" alt="RBA Solutions LLC logo">
+      RBA Solutions LLC
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#build">What We Build</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <img class="logo" src="RBASolutionsApp/app/src/main/res/drawable/logo.png" alt="RBA Solutions LLC logo">
+      <h1>We Build Apps.<br><span>Real Results.</span></h1>
+      <p>RBA Solutions LLC designs and develops custom Android, iOS, and web apps for businesses — built around how you actually work, and supported after launch.</p>
+      <a class="btn" href="#contact">Start Your App</a>
+      <a class="btn ghost" href="#services">See What We Build</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Why Choose RBA Solutions?</h2>
+      <p class="sub">An app development partner, not just a coder for hire.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Custom-Built Apps</h3>
+          <p>No cookie-cutter templates. Your app is designed around your business, your customers, and your workflow.</p>
+        </div>
+        <div class="card">
+          <h3>Android, iOS &amp; Web</h3>
+          <p>One build that reaches your customers on their phones and in the browser — wherever they already are.</p>
+        </div>
+        <div class="card">
+          <h3>Automation Built In</h3>
+          <p>Reminders, notifications, reports, and integrations that cut the manual work out of your day.</p>
+        </div>
+        <div class="card">
+          <h3>Support After Launch</h3>
+          <p>Updates, fixes, and new features after your app goes live. We don't disappear at delivery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>App Development Services</h2>
+      <p class="sub">Everything your app needs, from first idea to launch day and beyond.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Custom App Development</h3>
+          <p>Tailored mobile and web applications built for your unique business needs.</p>
+          <ul>
+            <li>Android &amp; iOS apps</li>
+            <li>Web apps &amp; customer portals</li>
+            <li>Customer &amp; membership apps</li>
+            <li>Booking &amp; scheduling</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Automation Built Into Your App</h3>
+          <p>Smart features that handle the repetitive work for you, 24/7.</p>
+          <ul>
+            <li>Notifications &amp; reminders</li>
+            <li>Workflow automation</li>
+            <li>Invoice &amp; report generation</li>
+            <li>Data entry &amp; sync</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Cloud Backend &amp; APIs</h3>
+          <p>The engine behind your app — accounts, data, and connections that just work.</p>
+          <ul>
+            <li>User accounts &amp; logins</li>
+            <li>Databases &amp; file storage</li>
+            <li>API development</li>
+            <li>Cloud hosting &amp; deployment</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Dashboards &amp; Analytics</h3>
+          <p>See how your business is doing, right inside your app.</p>
+          <ul>
+            <li>Admin dashboards</li>
+            <li>Reports &amp; exports</li>
+            <li>KPI tracking</li>
+            <li>Customer insights</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>App Launch, Support &amp; Updates</h3>
+          <p>We get your app published and keep it running smoothly.</p>
+          <ul>
+            <li>Play Store / App Store launch help</li>
+            <li>Bug fixes &amp; updates</li>
+            <li>New features over time</li>
+            <li>Ongoing support</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>System Integration</h3>
+          <p>Connect your app to the tools you already use so data flows seamlessly.</p>
+          <ul>
+            <li>CRM, ERP &amp; business tools</li>
+            <li>Payment &amp; email integrations</li>
+            <li>EDI / file transfers</li>
+            <li>Real-time sync</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="wrap">
+      <h2>What We Can Build for You</h2>
+      <p class="sub">If your business runs on phone calls, paper, or spreadsheets, there's probably an app for that.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Customer &amp; Membership Apps</h3>
+          <p>Accounts, plans, payments, and requests — your customers manage everything from their phone.</p>
+        </div>
+        <div class="card">
+          <h3>Booking &amp; Scheduling Apps</h3>
+          <p>Appointments, calendars, reminders, and availability without the back-and-forth.</p>
+        </div>
+        <div class="card">
+          <h3>Store &amp; Ordering Apps</h3>
+          <p>Products, carts, and orders for pickup or delivery, with an admin side to run it all.</p>
+        </div>
+        <div class="card">
+          <h3>Internal Business Tools</h3>
+          <p>Track jobs, inventory, services, and records — replacing the clipboard and the spreadsheet.</p>
+        </div>
+        <div class="card">
+          <h3>Admin Dashboards</h3>
+          <p>One place to see customers, payments, requests, and what's due — at a glance.</p>
+        </div>
+        <div class="card">
+          <h3>Games &amp; Community Apps</h3>
+          <p>Fun, social, and group apps people actually open — for families, teams, and communities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <h2>How It Works</h2>
+      <p class="sub">A simple process, with clear communication at every step.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Idea</h3>
+          <p>Tell us what you want your app to do. We'll talk through features, timeline, and cost — no pressure.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Design</h3>
+          <p>We design the screens and flow around your brand, so you can see your app before it's built.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Build</h3>
+          <p>We develop your app and check in as it takes shape, so there are no surprises at the end.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">4</div>
+          <h3>Launch &amp; Support</h3>
+          <p>We help publish your app, then stick around for updates, fixes, and new features.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About RBA Solutions LLC</h2>
+      <p class="sub">RBA Solutions LLC is an app development company dedicated to helping businesses of all sizes turn their ideas into working apps. We combine technical expertise with a practical, results-driven approach — whether you need your first app, a modern replacement for an old system, or new features for the app you already have.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Quality First</h3>
+          <p>We ship reliable, maintainable apps — never just code that works today.</p>
+        </div>
+        <div class="card">
+          <h3>Partnership</h3>
+          <p>Your success is our success. We work as an extension of your team.</p>
+        </div>
+        <div class="card">
+          <h3>Innovation</h3>
+          <p>We stay current with the latest tools and best practices so you don't have to.</p>
+        </div>
+        <div class="card">
+          <h3>Transparency</h3>
+          <p>Clear communication, honest timelines, and no surprises.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <h2>Have an app idea?</h2>
+        <p>Tell us about it. We'll get back to you within 1 business day.</p>
+        <a class="btn" href="#contact">Get a Free Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact Us</h2>
+      <p class="contact-line">Email us at <a href="mailto:rbadigitalsolutionsllc@gmail.com">rbadigitalsolutionsllc@gmail.com</a>, or send a message below.</p>
+      <form id="contact-form">
+        <label for="name">Full Name *</label>
+        <input id="name" name="name" required autocomplete="name">
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel">
+        <label for="company">Company</label>
+        <input id="company" name="company" autocomplete="organization">
+        <label for="service">What do you need?</label>
+        <select id="service" name="service">
+          <option>New Android / iOS app</option>
+          <option>Web app or customer portal</option>
+          <option>Updates to an existing app</option>
+          <option>Automation or integrations</option>
+          <option>Dashboard or admin tools</option>
+          <option>Not sure yet — need advice</option>
+          <option>Other</option>
+        </select>
+        <label for="message">Tell us about your app idea *</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <button class="btn" type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>RBA Solutions LLC</strong></div>
+    <div class="tag">Apps • Automation • Results</div>
+  </div>
+</footer>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var subject = 'App inquiry — ' + v('service');
+  var body = 'Name: ' + v('name') + '\n' +
+             'Email: ' + v('email') + '\n' +
+             'Phone: ' + v('phone') + '\n' +
+             'Company: ' + v('company') + '\n' +
+             'Needs: ' + v('service') + '\n\n' +
+             v('message');
+  window.location.href = 'mailto:rbadigitalsolutionsllc@gmail.com' +
+    '?subject=' + encodeURIComponent(subject) +
+    '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>

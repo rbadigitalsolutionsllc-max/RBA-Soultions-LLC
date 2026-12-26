@@ -60,7 +60,7 @@ fun HomeScreen(navController: NavController) {
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    text = "Smart Solutions.\nReal Results.",
+                    text = "We Build Apps.\nReal Results.",
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.onBackground,
                     textAlign = TextAlign.Center,
@@ -68,7 +68,7 @@ fun HomeScreen(navController: NavController) {
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Technology-driven services that help your business automate, optimize, and scale.",
+                    text = "RBA Solutions LLC designs and develops custom Android, iOS, and web apps for businesses.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -82,7 +82,7 @@ fun HomeScreen(navController: NavController) {
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth(0.7f)
                 ) {
-                    Text("Get a Free Consultation", fontWeight = FontWeight.SemiBold)
+                    Text("Start Your App", fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -99,23 +99,23 @@ fun HomeScreen(navController: NavController) {
 
             FeatureCard(
                 icon = Icons.Default.Speed,
-                title = "Process Automation",
-                description = "Eliminate repetitive tasks with intelligent RPA and workflow automation."
+                title = "Custom-Built Apps",
+                description = "No cookie-cutter templates. Your app is designed around your business and your customers."
             )
             FeatureCard(
                 icon = Icons.Default.Cloud,
-                title = "Cloud & Integration",
-                description = "Seamless system integrations and modern cloud architectures."
+                title = "Android, iOS & Web",
+                description = "Reach your customers on their phones and in the browser, wherever they already are."
             )
             FeatureCard(
                 icon = Icons.Default.Analytics,
-                title = "Data & Insights",
-                description = "Turn your data into actionable business intelligence."
+                title = "Automation Built In",
+                description = "Reminders, notifications, reports, and integrations that cut out the manual work."
             )
             FeatureCard(
                 icon = Icons.Default.Security,
-                title = "Secure & Reliable",
-                description = "Enterprise-grade security and compliance built into every solution."
+                title = "Support After Launch",
+                description = "Updates, fixes, and new features after your app goes live. We do not disappear at delivery."
             )
         }
 
@@ -134,7 +134,7 @@ fun HomeScreen(navController: NavController) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "Ready to transform your operations?",
+                    text = "Have an app idea?",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                     textAlign = TextAlign.Center,
@@ -147,7 +147,7 @@ fun HomeScreen(navController: NavController) {
                         contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                     )
                 ) {
-                    Text("Explore Our Services")
+                    Text("See What We Build")
                 }
             }
         }

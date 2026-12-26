@@ -56,7 +56,7 @@ fun AboutScreen() {
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "RBA Solutions LLC is a technology-focused company dedicated to helping businesses of all sizes unlock efficiency through automation, custom software, and intelligent systems integration.\n\nWe combine deep technical expertise with a practical, results-driven approach. Whether you need to eliminate manual processes, modernize legacy systems, or build something completely new, our team delivers solutions that actually work in the real world.",
+            text = "RBA Solutions LLC is an app development company dedicated to helping businesses of all sizes turn their ideas into working apps.\n\nWe combine technical expertise with a practical, results-driven approach. Whether you need your first app, a modern replacement for an old system, or new features for the app you already have, we deliver apps that actually work in the real world.",
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -71,7 +71,7 @@ fun AboutScreen() {
         )
         Spacer(modifier = Modifier.height(12.dp))
 
-        ValueItem(Icons.Default.Verified, "Quality First", "We ship reliable, maintainable solutions — never just code that works today.")
+        ValueItem(Icons.Default.Verified, "Quality First", "We ship reliable, maintainable apps — never just code that works today.")
         ValueItem(Icons.Default.Handshake, "Partnership", "Your success is our success. We work as an extension of your team.")
         ValueItem(Icons.Default.Lightbulb, "Innovation", "We stay current with the latest tools and best practices so you don't have to.")
         ValueItem(Icons.Default.Visibility, "Transparency", "Clear communication, honest timelines, and no surprises.")
@@ -102,7 +102,7 @@ fun AboutScreen() {
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Technology • Automation • Results",
+                    text = "Apps • Automation • Results",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
