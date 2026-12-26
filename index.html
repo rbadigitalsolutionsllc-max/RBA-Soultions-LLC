@@ -27,12 +27,21 @@
   header{position:sticky;top:0;background:rgba(15,23,42,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
   .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:16px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:12px;color:var(--text);font-weight:700;font-size:1.1rem}
-  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+  .logo-frame{display:block;overflow:hidden;aspect-ratio:640/331;flex:none}
+  .logo-frame img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .header-logo{width:62px;border-radius:9px}
   nav{display:flex;gap:22px;flex-wrap:wrap}
   nav a{color:var(--muted);font-weight:600}
   nav a:hover{color:var(--text)}
   .hero{text-align:center;padding:72px 0 56px;background:radial-gradient(700px 340px at 50% -60px,rgba(59,130,246,.35),transparent 70%)}
-  .hero img.logo{width:150px;height:150px;border-radius:28px;object-fit:cover;box-shadow:0 18px 50px rgba(0,0,0,.5);margin-bottom:26px}
+  .hero-logo{width:min(440px,92vw);margin:0 auto 26px;border-radius:24px;
+    box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 0 rgba(56,189,248,0);
+    animation:logoFloat 4s ease-in-out infinite}
+  @keyframes logoFloat{
+    0%,100%{transform:translateY(0) scale(1);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 24px rgba(56,189,248,.25)}
+    50%{transform:translateY(-10px) scale(1.02);box-shadow:0 28px 60px rgba(0,0,0,.55),0 0 44px rgba(56,189,248,.55)}
+  }
+  @media (prefers-reduced-motion:reduce){.hero-logo{animation:none}}
   .hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin-bottom:14px}
   .hero h1 span{color:var(--accent)}
   .hero p{color:var(--muted);font-size:1.15rem;max-width:660px;margin:0 auto 30px}
@@ -80,7 +89,7 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#home">
-      <img src="RBASolutionsApp/app/src/main/res/drawable/logo.png" alt="RBA Solutions LLC logo">
+      <span class="logo-frame header-logo"><img src="RBASolutionsApp/app/src/main/res/drawable/logo.png" alt="RBA Solutions LLC logo"></span>
       RBA Solutions LLC
     </a>
     <div class="tabs" role="tablist">
@@ -98,7 +107,7 @@
   <div class="page active" id="page-home">
   <div class="hero">
     <div class="wrap">
-      <img class="logo" src="RBASolutionsApp/app/src/main/res/drawable/logo.png" alt="RBA Solutions LLC logo">
+      <div class="logo-frame hero-logo"><img src="RBASolutionsApp/app/src/main/res/drawable/logo.png" alt="RBA Solutions LLC logo"></div>
       <h1>We Build Apps.<br><span>Real Results.</span></h1>
       <p>RBA Solutions LLC designs and develops custom Android, iOS, and web apps for businesses — built around how you actually work, and supported after launch.</p>
       <a class="btn" href="#contact">Start Your App</a>
