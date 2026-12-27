@@ -471,7 +471,8 @@
   <div class="page" id="page-about">
   <section>
     <div class="wrap">
-      <h2>About RBA Solutions LLC</h2>
+      <button type="button" id="who-toggle" onclick="var g=document.getElementById('who-grid');var open=g.style.display!='none';g.style.display=open?'none':'block';this.textContent=open?'Who Is RBA Solutions ▾':'Who Is RBA Solutions ▴';" style="display:block;width:100%;padding:14px 20px;border-radius:999px;border:1px solid rgba(64,200,255,.55);background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff;font-weight:800;font-size:1.15em;cursor:pointer;margin:6px 0 10px">Who Is RBA Solutions ▾</button>
+      <div id="who-grid" style="display:none">
       <p class="sub">RBA Solutions LLC is an app development company dedicated to helping businesses of all sizes turn their ideas into working apps. We combine technical expertise with a practical, results-driven approach — whether you need your first app, a modern replacement for an old system, or new features for the app you already have.</p>
       <div class="grid">
         <div class="card">
@@ -490,6 +491,7 @@
           <h3><span class="ic">🔍</span>Transparency</h3>
           <p>Clear communication, honest timelines, and no surprises.</p>
         </div>
+      </div>
       </div>
     </div>
   </section>
