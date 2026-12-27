@@ -178,6 +178,12 @@
   #page-process.active .card:nth-child(4){animation-delay:.24s}
   @keyframes stepIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
   @media (prefers-reduced-motion:reduce){#page-process.active .card{animation:none}}
+
+  /* Top logo not cut off (2026-12-26) */
+  header{padding-top:env(safe-area-inset-top,0px)}
+  .nav{padding:10px 0}
+  .header-logo{width:58px}
+  .logo-frame img{object-fit:contain;background:#0B1B33}
 </style>
 </head>
 <body>
