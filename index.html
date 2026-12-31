@@ -215,6 +215,7 @@
       <button class="tab" data-page="build">Build</button>
       <button class="tab" data-page="process">Process</button>
       <button class="tab" data-page="about">About</button>
+      <button class="tab" data-page="reviews">Reviews</button>
       <button class="tab" data-page="contact">Contact</button>
     </div>
   </div>
@@ -508,6 +509,41 @@
   </div>
 
 
+
+  <div class="page" id="page-reviews">
+  <section>
+    <div class="wrap">
+      <h2>What Our Clients Say</h2>
+      <div id="testimonial-list">
+        <p class="contact-line">No reviews yet — be the first to share yours below.</p>
+      </div>
+      <h3 style="margin-top:36px">Share Your Experience</h3>
+      <p class="contact-line">Worked with RBA Solutions? Tell others how it went. Testimonials appear here once approved.</p>
+      <form id="testimonial-form">
+        <label for="t-name">Your Name *</label>
+        <input id="t-name" name="name" required autocomplete="name">
+        <label for="t-business">Business (optional)</label>
+        <input id="t-business" name="business" autocomplete="organization">
+        <label for="t-rating">Your Rating *</label>
+        <select id="t-rating" name="rating" required>
+          <option selected>★★★★★ — Excellent</option>
+          <option>★★★★ — Good</option>
+          <option>★★★ — Okay</option>
+          <option>★★ — Fair</option>
+          <option>★ — Poor</option>
+        </select>
+        <label for="t-text">Your Testimonial *</label>
+        <textarea id="t-text" name="testimonial" rows="5" required></textarea>
+        <label style="display:flex;gap:8px;align-items:flex-start;margin:12px 0">
+          <input type="checkbox" id="t-ok" required style="width:auto;margin-top:3px">
+          <span>It's OK to show this testimonial, with my name, on this website.</span>
+        </label>
+        <button class="btn" type="submit">Submit Testimonial</button>
+      </form>
+    </div>
+  </section>
+  </div>
+
   <div class="page" id="page-contact">
   <section>
     <div class="wrap">
@@ -615,6 +651,33 @@ document.getElementById('contact-form').addEventListener('submit', function (e) 
     var body = 'Name: ' + data.name + '\nEmail: ' + data.email + '\nPhone: ' + data.phone +
       '\nCompany: ' + data.company + '\nNeeds: ' + data.needs + '\nBudget: ' + data.budget +
       '\nTimeline: ' + data.timeline + '\n\n' + data.message;
+    window.location.href = 'mailto:rbadigitalsolutionsllc@gmail.com?subject=' +
+      encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
+  });
+});
+
+document.getElementById('testimonial-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var btn = e.target.querySelector('button[type=submit]');
+  var data = {
+    name: v('t-name'), business: v('t-business'), rating: v('t-rating'), testimonial: v('t-text'),
+    permission: document.getElementById('t-ok').checked ? 'Yes — may show on website' : 'No',
+    _subject: 'New testimonial — ' + v('t-name'),
+    _template: 'table',
+    _autoresponse: 'Thanks for the testimonial! We appreciate it — once approved it will appear on our Reviews page. — Brent, RBA Solutions LLC'
+  };
+  btn.disabled = true; btn.textContent = 'Sending…';
+  fetch('https://formsubmit.co/ajax/rbadigitalsolutionsllc@gmail.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(function (r) { return r.json(); }).then(function () {
+    e.target.innerHTML = '<p class="contact-line">✅ Thank you! Your testimonial was sent — once approved it will appear on this page.</p>';
+  }).catch(function () {
+    btn.disabled = false; btn.textContent = 'Submit Testimonial';
+    var body = 'Name: ' + data.name + '\nBusiness: ' + data.business + '\nRating: ' + data.rating +
+      '\nPermission to show: ' + data.permission + '\n\n' + data.testimonial;
     window.location.href = 'mailto:rbadigitalsolutionsllc@gmail.com?subject=' +
       encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
   });
