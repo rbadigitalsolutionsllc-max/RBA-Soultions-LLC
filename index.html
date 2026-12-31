@@ -215,7 +215,7 @@
       <button class="tab" data-page="build">Build</button>
       <button class="tab" data-page="process">Process</button>
       <button class="tab" data-page="about">About</button>
-      <button class="tab" data-page="reviews">Reviews</button>
+      <button class="tab" data-page="reviews">Testimonials</button>
       <button class="tab" data-page="contact">Contact</button>
     </div>
   </div>
@@ -513,11 +513,12 @@
   <div class="page" id="page-reviews">
   <section>
     <div class="wrap">
-      <h2>What Our Clients Say</h2>
+      <h2>Testimonials</h2>
       <div id="testimonial-list">
-        <p class="contact-line">No reviews yet — be the first to share yours below.</p>
+        <p class="contact-line">No testimonials yet — be the first to share yours.</p>
       </div>
-      <h3 style="margin-top:36px">Share Your Experience</h3>
+      <button type="button" id="t-toggle" onclick="var g=document.getElementById('t-form-wrap');var open=g.style.display!='none';g.style.display=open?'none':'block';this.textContent=open?'Submit a Testimonial \u25be':'Submit a Testimonial \u25b4';" style="display:block;width:100%;padding:14px 20px;border-radius:999px;border:1px solid rgba(64,200,255,.55);background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff;font-weight:800;font-size:1.15em;cursor:pointer;margin:18px 0 10px">Submit a Testimonial \u25be</button>
+      <div id="t-form-wrap" style="display:none">
       <p class="contact-line">Worked with RBA Solutions? Tell others how it went. Testimonials appear here once approved.</p>
       <form id="testimonial-form">
         <label for="t-name">Your Name *</label>
@@ -540,6 +541,7 @@
         </label>
         <button class="btn" type="submit">Submit Testimonial</button>
       </form>
+      </div>
     </div>
   </section>
   </div>
@@ -665,7 +667,7 @@ document.getElementById('testimonial-form').addEventListener('submit', function 
     permission: document.getElementById('t-ok').checked ? 'Yes — may show on website' : 'No',
     _subject: 'New testimonial — ' + v('t-name'),
     _template: 'table',
-    _autoresponse: 'Thanks for the testimonial! We appreciate it — once approved it will appear on our Reviews page. — Brent, RBA Solutions LLC'
+    _autoresponse: 'Thanks for the testimonial! We appreciate it — once approved it will appear on our Testimonials page. — Brent, RBA Solutions LLC'
   };
   btn.disabled = true; btn.textContent = 'Sending…';
   fetch('https://formsubmit.co/ajax/rbadigitalsolutionsllc@gmail.com', {
