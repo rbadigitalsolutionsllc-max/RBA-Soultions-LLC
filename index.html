@@ -606,9 +606,11 @@
 
 <script>
 (function () {
-  var pages = ['home', 'services', 'build', 'process', 'about', 'contact'];
+  var pages = ['home', 'services', 'build', 'process', 'about', 'reviews', 'contact'];
   function show(id) {
     if (pages.indexOf(id) === -1) id = 'home';
+    var hv = document.getElementById('hero-video');
+    if (hv && id !== 'home') { try { hv.pause(); } catch (e) {} }
     pages.forEach(function (p) {
       document.getElementById('page-' + p).classList.toggle('active', p === id);
     });
